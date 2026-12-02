@@ -46,6 +46,7 @@ import {
   apmServerSettings,
   apmServiceGroups,
   apmTelemetry,
+  autotraceDemoState,
   tailSampling,
 } from './saved_objects';
 import { tutorialProvider } from './tutorial';
@@ -81,6 +82,7 @@ export class APMPlugin implements Plugin<
     core.savedObjects.registerType(apmServiceGroups);
     core.savedObjects.registerType(apmCustomDashboards);
     core.savedObjects.registerType(tailSampling);
+    core.savedObjects.registerType(autotraceDemoState);
 
     const currentConfig = this.initContext.config.get<APMConfig>();
     this.currentConfig = currentConfig;

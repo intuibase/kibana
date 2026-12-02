@@ -79,6 +79,8 @@ const configSchema = schema.object({
     // to be removed in https://github.com/elastic/kibana/issues/221904
     profilingIntegrationAvailable: schema.boolean({ defaultValue: false }),
     ruleFormV2Enabled: schema.boolean({ defaultValue: false }),
+    // demo-only AutoTrace tab and internal APIs
+    autotraceEnabled: schema.boolean({ defaultValue: false }),
   }),
   serverless: schema.object({
     enabled: offeringBasedSchema({

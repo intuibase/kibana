@@ -27,7 +27,8 @@ type Tab = AppHeaderTab & {
     | 'custom-links'
     | 'schema'
     | 'general-settings'
-    | 'agent-explorer';
+    | 'agent-explorer'
+    | 'autotrace';
   hidden?: boolean;
 };
 
@@ -46,6 +47,7 @@ export function SettingsTemplate({ children, selectedTab }: Props) {
   );
   const migrationToFleetAvailable = useApmFeatureFlag(ApmFeatureFlagName.MigrationToFleetAvailable);
   const indicesAvailable = useApmFeatureFlag(ApmFeatureFlagName.ConfigurableIndicesAvailable);
+  const autotraceEnabled = useApmFeatureFlag(ApmFeatureFlagName.AutotraceEnabled);
 
   const tabs = getTabs({
     core,
@@ -55,6 +57,7 @@ export function SettingsTemplate({ children, selectedTab }: Props) {
     agentConfigurationAvailable,
     migrationToFleetAvailable,
     indicesAvailable,
+    autotraceEnabled,
   });
 
   return (
@@ -79,6 +82,7 @@ function getTabs({
   agentConfigurationAvailable,
   migrationToFleetAvailable,
   indicesAvailable,
+  autotraceEnabled,
 }: {
   core: CoreStart;
   selectedTab: Tab['key'];
@@ -87,6 +91,7 @@ function getTabs({
   agentConfigurationAvailable: boolean;
   migrationToFleetAvailable: boolean;
   indicesAvailable: boolean;
+  autotraceEnabled: boolean;
 }): AppHeaderTab[] {
   const canReadMlJobs = !!core.application.capabilities.ml?.canGetJobs;
 
@@ -138,6 +143,19 @@ function getTabs({
       href: router.link('/settings/agent-keys'),
       'data-test-subj': 'apmSettingsTab_agent-keys',
     },
+    ...(autotraceEnabled
+      ? [
+          {
+            key: 'autotrace' as const,
+            id: 'autotrace',
+            label: i18n.translate('xpack.apm.settings.autotrace', {
+              defaultMessage: 'AutoTrace',
+            }),
+            href: router.link('/settings/autotrace'),
+            'data-test-subj': 'apmSettingsTab_autotrace',
+          },
+        ]
+      : []),
     {
       key: 'anomaly-detection',
       id: 'anomaly-detection',

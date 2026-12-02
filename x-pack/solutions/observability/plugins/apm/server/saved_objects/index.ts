@@ -10,3 +10,4 @@ export { apmServerSettings } from './apm_server_settings';
 export { apmServiceGroups } from './apm_service_groups';
 export { apmCustomDashboards } from './apm_custom_dashboards';
 export { tailSampling } from './tail_sampling';
+export { autotraceDemoState } from './autotrace_demo_state';

@@ -8,6 +8,7 @@ import type { EndpointOf, ReturnOf, ServerRouteRepository } from '@kbn/server-ro
 import type { PickByValue } from 'utility-types';
 import { agentExplorerRouteRepository } from '../agent_explorer/route';
 import { agentKeysRouteRepository } from '../agent_keys/route';
+import { autotraceRouteRepository } from '../autotrace/route';
 import { alertsChartPreviewRouteRepository } from '../alerts/route';
 import { assistantRouteRepository } from '../assistant_functions/route';
 import { correlationsRouteRepository } from '../correlations/route';
@@ -71,6 +72,7 @@ function getTypedGlobalApmServerRouteRepository() {
     ...historicalDataRouteRepository,
     ...eventMetadataRouteRepository,
     ...agentKeysRouteRepository,
+    ...autotraceRouteRepository,
     ...storageExplorerRouteRepository,
     ...spanLinksRouteRepository,
     ...infrastructureRouteRepository,

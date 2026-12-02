@@ -15,6 +15,7 @@ import { Breadcrumb } from '../../app/breadcrumb';
 import { AgentConfigurations } from '../../app/settings/agent_configurations';
 import { AgentExplorer } from '../../app/settings/agent_explorer';
 import { AgentKeys } from '../../app/settings/agent_keys';
+import { Autotrace } from '../../app/settings/autotrace';
 import { AnomalyDetection } from '../../app/settings/anomaly_detection';
 import { ApmIndices } from '../../app/settings/apm_indices';
 import { CustomLinkOverview } from '../../app/settings/custom_link';
@@ -152,6 +153,13 @@ export const settingsRoute = {
         }),
         element: <AgentKeys />,
         tab: 'agent-keys',
+      }),
+      '/settings/autotrace': page({
+        title: i18n.translate('xpack.apm.views.settings.autotrace.title', {
+          defaultMessage: 'AutoTrace',
+        }),
+        element: <Autotrace />,
+        tab: 'autotrace',
       }),
       '/settings/agent-explorer': {
         ...page({
